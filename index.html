@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zentrova Chat – Social UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="chat-app">
+
+  <!-- RADIO BUTTONS FOR CHAT SWITCHING -->
+  <input type="radio" name="contact" id="contact-mike" checked>
+  <input type="radio" name="contact" id="contact-lucas">
+  <input type="radio" name="contact" id="contact-steve">
+  <input type="radio" name="contact" id="contact-max">
+  <input type="radio" name="contact" id="contact-dustin">
+  <input type="radio" name="contact" id="contact-eleven">
+  <input type="radio" name="contact" id="contact-will">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Zentrova Chat</h2>
+    </div>
+    <div class="contacts">
+      <label for="contact-mike" class="contact">
+        <div class="avatar">M</div>
+        <div class="contact-info">
+          <h4>Mike</h4>
+          <span>Online</span>
+        </div>
+      </label>
+      <label for="contact-lucas" class="contact">
+        <div class="avatar">L</div>
+        <div class="contact-info">
+          <h4>Lucas</h4>
+          <span>Offline</span>
+        </div>
+      </label>
+      <label for="contact-steve" class="contact">
+        <div class="avatar">S</div>
+        <div class="contact-info">
+          <h4>Steve</h4>
+          <span>Online</span>
+        </div>
+      </label>
+      <label for="contact-max" class="contact">
+        <div class="avatar">X</div>
+        <div class="contact-info">
+          <h4>Max</h4>
+          <span>Online</span>
+        </div>
+      </label>
+      <label for="contact-dustin" class="contact">
+        <div class="avatar">D</div>
+        <div class="contact-info">
+          <h4>Dustin</h4>
+          <span>Offline</span>
+        </div>
+      </label>
+      <label for="contact-eleven" class="contact">
+        <div class="avatar">E</div>
+        <div class="contact-info">
+          <h4>Eleven</h4>
+          <span>Online</span>
+        </div>
+      </label>
+      <label for="contact-will" class="contact">
+        <div class="avatar">W</div>
+        <div class="contact-info">
+          <h4>Will</h4>
+          <span>Online</span>
+        </div>
+      </label>
+    </div>
+  </aside>
+
+  <!-- CHAT WINDOWS -->
+  <div class="chat-window">
+
+    <!-- Mike Chat -->
+    <div class="chat" id="mike-chat">
+      <div class="chat-header">
+        <div class="user-info">
+          <div class="avatar">M</div>
+          <div>
+            <h3>Mike</h3>
+            <span>Online</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-messages">
+        <div class="message received"><p>Hey! Mike here!</p><span>10:30 AM</span></div>
+        <div class="message sent"><p>Hi Mike! How are you?</p><span>10:32 AM</span></div>
+      </div>
+      <div class="chat-input">
+        <input type="text" placeholder="Type a message...">
+        <button>➤</button>
+      </div>
+    </div>
+
+    <!-- Lucas Chat -->
+    <div class="chat" id="lucas-chat">
+      <div class="chat-header">
+        <div class="user-info">
+          <div class="avatar">L</div>
+          <div>
+            <h3>Lucas</h3>
+            <span>Offline</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-messages">
+        <div class="message received"><p>Hey, it's Lucas!</p><span>9:00 AM</span></div>
+      </div>
+      <div class="chat-input">
+        <input type="text" placeholder="Type a message...">
+        <button>➤</button>
+      </div>
+    </div>
+
+    <!-- Steve Chat -->
+    <div class="chat" id="steve-chat">
+      <div class="chat-header">
+        <div class="user-info">
+          <div class="avatar">S</div>
+          <div>
+            <h3>Steve</h3>
+            <span>Online</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-messages">
+        <div class="message received"><p>Hey! Steve here.</p><span>11:00 AM</span></div>
+      </div>
+      <div class="chat-input">
+        <input type="text" placeholder="Type a message...">
+        <button>➤</button>
+      </div>
+    </div>
+
+    <!-- Max Chat -->
+    <div class="chat" id="max-chat">
+      <div class="chat-header">
+        <div class="user-info">
+          <div class="avatar">X</div>
+          <div>
+            <h3>Max</h3>
+            <span>Online</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-messages">
+        <div class="message received"><p>Yo! Max here.</p><span>8:30 AM</span></div>
+      </div>
+      <div class="chat-input">
+        <input type="text" placeholder="Type a message...">
+        <button>➤</button>
+      </div>
+    </div>
+
+    <!-- Dustin Chat -->
+    <div class="chat" id="dustin-chat">
+      <div class="chat-header">
+        <div class="user-info">
+          <div class="avatar">D</div>
+          <div>
+            <h3>Dustin</h3>
+            <span>Offline</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-messages">
+        <div class="message received"><p>Hey there, Dustin!</p><span>7:45 AM</span></div>
+      </div>
+      <div class="chat-input">
+        <input type="text" placeholder="Type a message...">
+        <button>➤</button>
+      </div>
+    </div>
+
+    <!-- Eleven Chat -->
+    <div class="chat" id="eleven-chat">
+      <div class="chat-header">
+        <div class="user-info">
+          <div class="avatar">E</div>
+          <div>
+            <h3>Eleven</h3>
+            <span>Online</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-messages">
+        <div class="message received"><p>Hi! Eleven here.</p><span>12:00 PM</span></div>
+      </div>
+      <div class="chat-input">
+        <input type="text" placeholder="Type a message...">
+        <button>➤</button>
+      </div>
+    </div>
+
+    <!-- Will Chat -->
+    <div class="chat" id="will-chat">
+      <div class="chat-header">
+        <div class="user-info">
+          <div class="avatar">W</div>
+          <div>
+            <h3>Will</h3>
+            <span>Online</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-messages">
+        <div class="message received"><p>Hello! Will here.</p><span>1:00 PM</span></div>
+      </div>
+      <div class="chat-input">
+        <input type="text" placeholder="Type a message...">
+        <button>➤</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>

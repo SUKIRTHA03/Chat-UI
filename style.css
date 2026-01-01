@@ -1,0 +1,298 @@
+
+/* COLORS & VARIABLES */
+:root {
+  --primary: #BF0A30;       
+  --sent-bg: #FF3D3D;       
+  --received-bg: #2E2B2B;   
+  --bg: #1C1C1C;            
+  --text-dark: #F3F3F3;     
+  --sidebar-bg: #1C1C1C;
+  --sidebar-hover: #3A0A0F;
+}
+
+/* RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  height: 100vh;
+  color: var(--text-dark);
+}
+
+/* APP LAYOUT */
+.chat-app {
+  display: flex;
+  max-width: 700px;         
+  height: 80vh;             
+  margin: 5vh auto;         
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+
+/* HIDE RADIO BUTTONS */
+.chat-app input[type="radio"] {
+  display: none;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 200px;            
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #3A0A0F;
+}
+
+.sidebar-header {
+  padding: 15px;
+  background: var(--primary);
+  color: #F3F3F3;
+  font-weight: bold;
+  font-size: 16px;
+  text-align: center;
+  text-shadow: 0 0 6px #FF0000;
+}
+
+.contacts {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-radius: 8px;
+  margin: 3px 6px;
+}
+
+.contact:hover {
+  background: var(--sidebar-hover);
+}
+
+.contact .avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--sent-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  margin-right: 8px;
+  color: #F3F3F3;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px #FF0000;
+}
+
+.contact-info h4 {
+  font-size: 13px;
+  color: var(--text-dark);
+}
+
+.contact-info span {
+  font-size: 11px;
+  color: #F3F3F3;
+}
+
+
+/* CHAT WINDOW */
+.chat-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  position: relative;
+}
+
+/* CHAT HEADER */
+.chat-header {
+  padding: 10px 15px;
+  background: var(--primary);
+  color: #F3F3F3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-shadow: 0 0 6px #FF0000;
+}
+
+.chat-header .user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-header .avatar {
+  width: 35px;
+  height: 35px;
+  background: #2E2B2B;
+  color: #FF3D3D;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  box-shadow: 0 0 10px #FF0000;
+}
+
+
+/* CHAT MESSAGES */
+.chat-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #1C1C1C;
+}
+
+.message {
+  max-width: 65%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  position: relative;
+  display: inline-block;
+  box-shadow: 0 0 4px #FF0000;
+}
+
+.message.sent {
+  background: var(--sent-bg);
+  color: #F3F3F3;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.message.received {
+  background: var(--received-bg);
+  color: #F3F3F3;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.message span {
+  font-size: 9px;
+  position: absolute;
+  bottom: -12px;
+  right: 8px;
+  color: #F3F3F3;
+}
+
+
+/* CHAT INPUT */
+.chat-input {
+  display: flex;
+  padding: 8px 12px;
+  background: #2E2B2B;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  background: #1C1C1C;
+  color: #F3F3F3;
+}
+
+.chat-input button {
+  margin-left: 8px;
+  background: var(--primary);
+  color: #F3F3F3;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-input button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 12px #FF0000;
+}
+
+
+/* HIDE ALL CHATS BY DEFAULT */
+.chat {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+}
+
+
+/* SHOW CHATS BASED ON RADIO BUTTONS */
+#contact-mike:checked ~ .chat-window #mike-chat,
+#contact-lucas:checked ~ .chat-window #lucas-chat,
+#contact-steve:checked ~ .chat-window #steve-chat,
+#contact-max:checked ~ .chat-window #max-chat,
+#contact-dustin:checked ~ .chat-window #dustin-chat,
+#contact-eleven:checked ~ .chat-window #eleven-chat,
+#contact-will:checked ~ .chat-window #will-chat {
+  display: flex;
+}
+
+/* HIGHLIGHT ACTIVE CONTACT */
+#contact-mike:checked ~ .sidebar .contacts label[for="contact-mike"],
+#contact-lucas:checked ~ .sidebar .contacts label[for="contact-lucas"],
+#contact-steve:checked ~ .sidebar .contacts label[for="contact-steve"],
+#contact-max:checked ~ .sidebar .contacts label[for="contact-max"],
+#contact-dustin:checked ~ .sidebar .contacts label[for="contact-dustin"],
+#contact-eleven:checked ~ .sidebar .contacts label[for="contact-eleven"],
+#contact-will:checked ~ .sidebar .contacts label[for="contact-will"] {
+  background: var(--primary);
+  color: #F3F3F3;
+  box-shadow: 0 0 10px #FF0000;
+}
+
+#contact-mike:checked ~ .sidebar .contacts label[for="contact-mike"] .avatar,
+#contact-lucas:checked ~ .sidebar .contacts label[for="contact-lucas"] .avatar,
+#contact-steve:checked ~ .sidebar .contacts label[for="contact-steve"] .avatar,
+#contact-max:checked ~ .sidebar .contacts label[for="contact-max"] .avatar,
+#contact-dustin:checked ~ .sidebar .contacts label[for="contact-dustin"] .avatar,
+#contact-eleven:checked ~ .sidebar .contacts label[for="contact-eleven"] .avatar,
+#contact-will:checked ~ .sidebar .contacts label[for="contact-will"] .avatar {
+  background: var(--sent-bg);
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .chat-app {
+    max-width: 95%;
+    height: 90vh;
+    flex-direction: column;
+  }
+
+  .sidebar {
+    height: 100px;
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .contact {
+    min-width: 70px;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+  }
+
+  .contact-info {
+    display: none;
+  }
+
+  .chat-window {
+    flex: 1;
+  }
+}
